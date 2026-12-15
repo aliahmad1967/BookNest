@@ -1,0 +1,52 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+/tests/e2e/.auth/
+/blob-report/
+/playwright/.cache/
+
+# local data (never commit personal libraries or uploaded files)
+/prisma/*.db
+/prisma/*.db-journal
+/prisma/*.db-wal
+/prisma/*.db-shm
+/prisma/test.db*
+/prisma/e2e.db*
+/uploads/*
+!/uploads/.gitkeep
+!/uploads/avatars/
+!/uploads/covers/
+/uploads/avatars/*
+!/uploads/avatars/.gitkeep
+/uploads/covers/*
+!/uploads/covers/.gitkeep
+/backups/*
+!/backups/.gitkeep
+
+# env
+.env
+.env.local
+.env.*.local
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea/
+tsconfig.tsbuildinfo

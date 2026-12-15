@@ -1,0 +1,422 @@
+/* ------------------------------------------------------------------ */
+/*  BookNest — design tokens, typography and base layer                */
+/*  Arabic-first. All layout primitives are logical (start/end).       */
+/* ------------------------------------------------------------------ */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ----------------------------- Fonts ------------------------------ */
+/* Self-hosted (OFL). Arabic + Latin subsets, no runtime network.     */
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cairo-400-arabic.woff2') format('woff2');
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10E60-10E7E;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cairo-400-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cairo-500-arabic.woff2') format('woff2');
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10E60-10E7E;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cairo-500-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cairo-600-arabic.woff2') format('woff2');
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10E60-10E7E;
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cairo-600-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-500-arabic.woff2') format('woff2');
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10E60-10E7E;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-500-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-600-arabic.woff2') format('woff2');
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10E60-10E7E;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-600-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-700-arabic.woff2') format('woff2');
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011,
+    U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10E60-10E7E;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/plex-arabic-700-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ----------------------------- Tokens ----------------------------- */
+
+:root {
+  --radius: 0.85rem;
+
+  /* Editorial palette — light (parchment) */
+  --background: #f5f0e6;
+  --foreground: #262b27;
+  --card: #fdfbf5;
+  --card-foreground: #262b27;
+  --popover: #fdfbf5;
+  --popover-foreground: #262b27;
+  --primary: #234c3b;
+  --primary-foreground: #f7f2e7;
+  --secondary: #eae3d4;
+  --secondary-foreground: #35443a;
+  --muted: #efe9dc;
+  --muted-foreground: #5f6b5d;
+  --accent: #e8dccd;
+  --accent-foreground: #7b4a2f;
+  --destructive: #a33e31;
+  --destructive-foreground: #fdf7f2;
+  --border: #dcd3c1;
+  --input: #d5cbb7;
+  --ring: #2f5d49;
+
+  /* Brand */
+  --forest: #234c3b;
+  --parchment: #f5f0e6;
+  --sage: #a8b5a0;
+  --copper: #b87950;
+  --charcoal: #292d2a;
+
+  /* Charts */
+  --chart-1: #234c3b;
+  --chart-2: #b87950;
+  --chart-3: #a8b5a0;
+  --chart-4: #6c7f5e;
+  --chart-5: #8a6a4f;
+
+  /* Sidebar (deep forest) */
+  --sidebar: #1d4234;
+  --sidebar-foreground: #efe9dc;
+  --sidebar-primary: #c58a63;
+  --sidebar-primary-foreground: #fffdf8;
+  --sidebar-accent: #2a5443;
+  --sidebar-accent-foreground: #f7f2e7;
+  --sidebar-border: #2d5847;
+  --sidebar-ring: #a8b5a0;
+
+  --font-body: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-heading: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+}
+
+.dark {
+  --background: #171b18;
+  --foreground: #e9e4d8;
+  --card: #1f2521;
+  --card-foreground: #e9e4d8;
+  --popover: #202622;
+  --popover-foreground: #e9e4d8;
+  --primary: #a6cdb2;
+  --primary-foreground: #12211a;
+  --secondary: #29312b;
+  --secondary-foreground: #d9d4c7;
+  --muted: #232b26;
+  --muted-foreground: #9eaa9d;
+  --accent: #33291f;
+  --accent-foreground: #e7b48d;
+  --destructive: #d26557;
+  --destructive-foreground: #1b1310;
+  --border: #313a33;
+  --input: #3b463d;
+  --ring: #a6cdb2;
+
+  --forest: #a6cdb2;
+  --parchment: #171b18;
+  --sage: #7e8f7d;
+  --copper: #d19a72;
+  --charcoal: #e9e4d8;
+
+  --chart-1: #9cc3a9;
+  --chart-2: #d19a72;
+  --chart-3: #7e8f7d;
+  --chart-4: #b3c4a1;
+  --chart-5: #c9a98c;
+
+  --sidebar: #121e18;
+  --sidebar-foreground: #e4ded1;
+  --sidebar-primary: #d19a72;
+  --sidebar-primary-foreground: #1b1310;
+  --sidebar-accent: #1e2f26;
+  --sidebar-accent-foreground: #ede7da;
+  --sidebar-border: #26362d;
+  --sidebar-ring: #9cc3a9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-forest: var(--forest);
+  --color-parchment: var(--parchment);
+  --color-sage: var(--sage);
+  --color-copper: var(--copper);
+  --color-charcoal: var(--charcoal);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --shadow-soft: 0 1px 2px rgb(41 45 42 / 0.05), 0 8px 24px -16px rgb(41 45 42 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(41 45 42 / 0.06), 0 18px 40px -22px rgb(41 45 42 / 0.38);
+  --shadow-book:
+    0 1px 1px rgb(41 45 42 / 0.18), 0 10px 18px -8px rgb(41 45 42 / 0.35),
+    0 24px 42px -26px rgb(41 45 42 / 0.45);
+}
+
+/* ------------------------------ Base ------------------------------ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings:
+      'kern' 1,
+      'liga' 1;
+    background-image: radial-gradient(circle at 1px 1px, rgb(35 76 59 / 0.045) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgb(166 205 178 / 0.035) 1px,
+      transparent 0
+    );
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--copper) 32%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------- Utilities --------------------------- */
+
+@utility bidi-isolate {
+  unicode-bidi: isolate;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+@utility hairline {
+  border-block-end: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility surface-card {
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Reading progress rail — fills from the logical start edge */
+.progress-rail {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--sage) 28%, transparent);
+}
+
+.progress-rail > [data-progress] {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--forest),
+    color-mix(in oklab, var(--forest) 68%, var(--copper))
+  );
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir='rtl'] .progress-rail {
+  transform: none;
+}

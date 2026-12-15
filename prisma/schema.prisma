@@ -1,0 +1,191 @@
+// BookNest database schema — SQLite, local-first.
+//
+// SQLite does not support native enums, so status-like columns are plain
+// strings validated by the application layer (see src/lib/library/status.ts).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  avatarPath   String?
+  bio          String?
+  /// Preferred calendar for displayed dates: gregory | hijri.
+  calendar     String   @default("gregory")
+  /// Preferred numeral system: locale | arab | latn.
+  numerals     String   @default("locale")
+  /// Seeded demo account; the UI labels it so sample data is never mistaken
+  /// for the reader's own library.
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions Session[]
+  library  LibraryEntry[]
+  reviews  Review[]
+  goals    ReadingGoal[]
+  lists    ReadingList[]
+}
+
+/// Local authentication session. Phase 03 stores only hashed tokens here.
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  userAgent  String?
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id     String @id @default(cuid())
+  slug   String @unique
+  nameAr String
+  nameEn String
+
+  books Book[]
+}
+
+model Book {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  titleAr       String
+  titleEn       String?
+  authorAr      String
+  authorEn      String?
+  descriptionAr String?
+  descriptionEn String?
+  isbn          String?  @unique
+  publisher     String?
+  publishedYear Int?
+  /// Typical page count of the catalogued edition; users may record their own.
+  pageCount     Int?
+  /// Original language of the work as an ISO 639-1 code (ar, en, fr, ru, …).
+  language      String   @default("ar")
+  coverPath     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  categories Category[]
+  entries    LibraryEntry[]
+  reviews    Review[]
+  listItems  ReadingListItem[]
+
+  @@index([titleAr])
+  @@index([authorAr])
+  @@index([language])
+}
+
+/// A book on a user's shelf, with the four reading states used by the product:
+/// wantToRead, reading, completed, abandoned.
+model LibraryEntry {
+  id          String    @id @default(cuid())
+  userId      String
+  bookId      String
+  status      String    @default("wantToRead")
+  currentPage Int       @default(0)
+  pageCount   Int?
+  favorite    Boolean   @default(false)
+  startedAt   DateTime?
+  finishedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book     Book             @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  sessions ReadingSession[]
+
+  @@unique([userId, bookId])
+  @@index([userId, status])
+  @@index([bookId])
+}
+
+model ReadingSession {
+  id        String   @id @default(cuid())
+  entryId   String
+  date      DateTime
+  pagesRead Int
+  minutes   Int?
+  note      String?
+  createdAt DateTime @default(now())
+
+  entry LibraryEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@index([entryId, date])
+  @@index([date])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  bookId    String
+  /// 1–5 stars, validated by the application.
+  rating    Int
+  title     String?
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@index([bookId])
+}
+
+model ReadingGoal {
+  id        String   @id @default(cuid())
+  userId    String
+  year      Int
+  target    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, year])
+}
+
+model ReadingList {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items ReadingListItem[]
+
+  @@unique([userId, name])
+}
+
+model ReadingListItem {
+  id        String   @id @default(cuid())
+  listId    String
+  bookId    String
+  position  Int      @default(0)
+  note      String?
+  createdAt DateTime @default(now())
+
+  list ReadingList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  book Book        @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([listId, bookId])
+  @@index([listId, position])
+}

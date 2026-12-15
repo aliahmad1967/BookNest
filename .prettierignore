@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+coverage
+playwright-report
+test-results
+package-lock.json
+public/fonts
+uploads
+prisma/*.db*
+prisma/schema.prisma
+.env
+.env.*
